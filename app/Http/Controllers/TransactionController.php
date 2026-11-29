@@ -11,6 +11,15 @@ use Illuminate\Support\Facades\DB;
 
 class TransactionController extends Controller
 {
+    public function dashboard()
+    {
+        $totalProducts = Product::count();
+        $todayTransactions = Transaction::whereDate('created_at', today())->count();
+        $todayRevenue = Transaction::whereDate('created_at', today())->sum('total_amount');
+
+        return view('dashboard', compact('totalProducts', 'todayTransactions', 'todayRevenue'));
+    }
+
     public function create()
     {
         $products = Product::with('category')->where('stock', '>', 0)->get();
@@ -80,19 +89,28 @@ class TransactionController extends Controller
                 }
 
                 return [
-                    'total_amount' => $totalAmount,
-                    'change_amount' => $changeAmount,
+                    'transaction_id' => $transaction->id,
                 ];
             });
         } catch (Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }
 
-        return redirect()->route('transactions.create')->with(
-            'success',
-            'Transaksi berhasil. Invoice: ' . $invoiceCode
-            . ' | Total Belanja: Rp ' . number_format($result['total_amount'], 0, ',', '.')
-            . ' | Kembalian: Rp ' . number_format($result['change_amount'], 0, ',', '.')
-        );
+        return redirect()->route('transactions.show', $result['transaction_id'])
+            ->with('success', 'Transaksi berhasil disimpan.');
+    }
+
+    public function index()
+    {
+        $transactions = Transaction::with(['user', 'details.product'])->latest()->get();
+
+        return view('transactions.index', compact('transactions'));
+    }
+
+    public function show(Transaction $transaction)
+    {
+        $transaction->load(['user', 'details.product']);
+
+        return view('transactions.show', compact('transaction'));
     }
 }
