@@ -19,10 +19,10 @@
                         <a class="nav-link" href="{{ url('/dashboard') }}">Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Kategori</a>
+                        <a class="nav-link" href="{{ route('categories.index') }}">Kategori</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Produk</a>
+                        <a class="nav-link" href="{{ route('products.index') }}">Produk</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Kasir</a>
