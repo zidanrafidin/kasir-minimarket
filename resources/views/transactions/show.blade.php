@@ -42,7 +42,7 @@
         <div class="card-body">
             <div class="text-center mb-2">
                 <h5 class="mb-0 fw-bold">KASIR MINIMARKET</h5>
-                <div class="small">Jl. Contoh No. 123</div>
+                <div class="small">Jl. Sukolilo No. 123</div>
             </div>
 
             <div class="receipt-divider my-2"></div>
